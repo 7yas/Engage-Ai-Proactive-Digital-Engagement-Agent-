@@ -1,0 +1,12 @@
+backend/.env
+backend/*.db
+backend/__pycache__/
+frontend/node_modules/
+frontend/dist/
+*.pyc
+.DS_Store
+
+# Ignore all .md files except PROJECT_OVERVIEW.md
+*.md
+!PROJECT_OVERVIEW.md
+!README.md

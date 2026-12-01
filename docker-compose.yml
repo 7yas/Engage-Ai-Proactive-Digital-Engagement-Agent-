@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports: ["8000:8000"]
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: sqlite:////app/data/ps22.db
+      MCP_SERVER_URL: http://mcp:8001/mcp
+    volumes:
+      - ps22-data:/app/data
+  mcp:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["python", "-m", "app.mcp_server.server"]
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: sqlite:////app/data/ps22.db
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8001
+    volumes:
+      - ps22-data:/app/data
+    depends_on: [backend]
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    depends_on: [backend]
+volumes:
+  ps22-data:
